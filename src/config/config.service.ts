@@ -46,14 +46,13 @@ class ConfigService {
       password: process.env.POSTGRES_PASSWORD,
       database: process.env.POSTGRES_DATABASE,
 
-      // entities: ['dist/**/*.entity.js'],
-      autoLoadEntities: true,
+      entities: ['dist/**/*.entity.js'],
 
       migrationsTableName: 'migration',
 
       migrations: ['src/migration/*.ts'],
 
-      synchronize: false,
+      synchronize: true,
 
       cli: {
         migrationsDir: 'src/migration',
