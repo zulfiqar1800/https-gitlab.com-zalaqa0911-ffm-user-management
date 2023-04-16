@@ -1,4 +1,4 @@
-FROM node:12-alpine
+FROM node:14-alpine
 WORKDIR /app
 ADD package.json /app/package.json
 ADD package-lock.json /app/package-lock.json
