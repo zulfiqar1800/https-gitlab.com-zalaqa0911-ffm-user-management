@@ -52,7 +52,7 @@ class ConfigService {
 
       migrations: ['src/migration/*.ts'],
 
-      synchronize: true,
+      synchronize: false,
 
       cli: {
         migrationsDir: 'src/migration',
