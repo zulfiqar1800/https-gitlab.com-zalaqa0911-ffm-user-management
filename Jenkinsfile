@@ -5,16 +5,18 @@ pipeline {
         stage('Build') {
             steps {
                 sh'''
-                    docker build -t aug-ffm-user .
-                    docker tag aug-ffm-user:latest 493270667162.dkr.ecr.ap-southeast-1.amazonaws.com/aug-ffm-user:latest
+                    echo "Building docker image..."
+                    docker build -t user-service:v1 .
+                    docker tag user-service:v1 shahedmehbub/jenkins-user-service:v$BUILD_NUMBER
                 '''
             }
         }
+
         stage('Push') {
             steps {
                 sh'''
-                    aws ecr get-login-password --region ap-southeast-1 | docker login --username AWS --password-stdin 493270667162.dkr.ecr.ap-southeast-1.amazonaws.com
-                    docker push 493270667162.dkr.ecr.ap-southeast-1.amazonaws.com/aug-ffm-user:latest
+                    echo "Pushing docker image to dockerhub..."
+                    docker push shahedmehbub/jenkins-user-service:v$BUILD_NUMBER
                 '''
             }
         }
