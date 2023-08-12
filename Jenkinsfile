@@ -20,5 +20,14 @@ pipeline {
                 '''
             }
         }
+
+        stage('Deploy') {
+            steps {
+                sh'''
+                    echo "Deploying into swarm..."
+                    ssh ubuntu@172.31.17.83 docker service update --image shahedmehbub/jenkins-user-service:v$BUILD_NUMBER ffm_user
+                '''
+            }
+        }
     }
 }
